@@ -1,12 +1,162 @@
 <!doctype html>
 <html lang="es">
-<head>
-  <meta charset="utf-8">
-  <title>StockClaro</title>
-</head>
-<body>
-  <h1>Inventario de StockClaro</h1>
-  <p>Aplicación para gestionar los productos y las existencias de una tienda.</p>
-  <a href="/documentacion.html">Documentación del proyecto</a>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <title>StockClaro</title>
+  </head>
+  <body>
+    <h1>Inventario de StockClaro</h1>
+    <p>Aplicación para gestionar los productos y las existencias de una tienda.</p>
+    <a href="/documentacion.html">Documentación del proyecto</a>
+
+    <section>
+      <h2>Productos</h2>
+      <form id="form-producto">
+        <label for="nombre-producto">Nombre del producto</label>
+        <input id="nombre-producto" name="nombre" required maxlength="100">
+        <button type="submit">Guardar producto</button>
+      </form>
+      <p id="estado-alta" role="status"></p>
+      <p id="estado-productos" role="status">Cargando productos…</p>
+      <ul id="lista-productos"></ul>
+    </section>
+
+    <section>
+      <h2>Trabajadores</h2>
+      <form id="form-trabajador">
+        <label for="nombre-trabajador">Nombre del trabajador</label>
+        <input id="nombre-trabajador" name="nombre" required maxlength="100">
+        <button type="submit">Guardar trabajador</button>
+      </form>
+      <p id="estado-alta-trabajador" role="status"></p>
+      <p id="estado-trabajadores" role="status">Cargando trabajadores…</p>
+      <ul id="lista-trabajadores"></ul>
+    </section>
+
+    <script>
+
+      async function cargarProductos() {
+        const estado = document.querySelector('#estado-productos');
+        const lista = document.querySelector('#lista-productos');
+
+        try {
+          const respuesta = await fetch('/api/productos');
+
+          if (!respuesta.ok) {
+            throw new Error('No se pudieron consultar los productos.');
+          }
+
+          const productos = await respuesta.json();
+          lista.replaceChildren();
+
+          for (const producto of productos) {
+            const elemento = document.createElement('li');
+            elemento.textContent = `${producto.nombre} — stock: ${producto.stock}`;
+            lista.appendChild(elemento);
+          }
+
+          estado.textContent = productos.length === 0 ? 'Todavía no hay productos.' : '';
+        } catch (error) {
+          estado.textContent = 'No se pudo cargar el listado de productos.';
+        }
+      }
+
+      const formulario = document.querySelector('#form-producto');
+      const campoNombre = document.querySelector('#nombre-producto');
+      const estadoAlta = document.querySelector('#estado-alta');
+      const botonGuardar = formulario.querySelector('button');
+
+      formulario.addEventListener('submit', async (evento) => {
+        evento.preventDefault();
+        botonGuardar.disabled = true;
+        estadoAlta.textContent = 'Guardando…';
+
+        try {
+          const respuesta = await fetch('/api/productos', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nombre: campoNombre.value.trim() }),
+          });
+
+          const datos = await respuesta.json();
+
+          if (!respuesta.ok) {
+            estadoAlta.textContent = datos.error || 'No se pudo guardar el producto.';
+            return;
+          }
+
+          formulario.reset();
+          estadoAlta.textContent = 'Producto guardado.';
+          await cargarProductos();
+        } catch {
+          estadoAlta.textContent = 'No se pudo completar la petición.';
+        } finally {
+          botonGuardar.disabled = false;
+        }
+      });
+
+      cargarProductos();
+
+      async function cargarTrabajadores() {
+        const estado = document.querySelector('#estado-trabajadores');
+        const lista = document.querySelector('#lista-trabajadores');
+
+        try {
+          const respuesta = await fetch('/api/trabajadores');
+
+          if (!respuesta.ok) {
+            throw new Error('No se pudieron consultar los trabajadores.');
+          }
+
+          const trabajadores = await respuesta.json();
+          lista.replaceChildren();
+
+          for (const trabajador of trabajadores) {
+            const elemento = document.createElement('li');
+            elemento.textContent = trabajador.nombre;
+            lista.appendChild(elemento);
+          }
+
+          estado.textContent = trabajadores.length === 0 ? 'Todavía no hay trabajadores.' : '';
+        } catch {
+          estado.textContent = 'No se pudo cargar el listado de trabajadores.';
+        }
+      }
+      const formularioTrabajador = document.querySelector('#form-trabajador');
+      const campoTrabajador = document.querySelector('#nombre-trabajador');
+      const estadoAltaTrabajador = document.querySelector('#estado-alta-trabajador');
+      const botonTrabajador = formularioTrabajador.querySelector('button');
+
+      formularioTrabajador.addEventListener('submit', async (evento) => {
+        evento.preventDefault();
+        botonTrabajador.disabled = true;
+        estadoAltaTrabajador.textContent = 'Guardando…';
+
+        try {
+          const respuesta = await fetch('/api/trabajadores', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ nombre: campoTrabajador.value.trim() }),
+          });
+
+          const datos = await respuesta.json();
+
+          if (!respuesta.ok) {
+            estadoAltaTrabajador.textContent = datos.error || 'No se pudo guardar el trabajador.';
+            return;
+          }
+
+          formularioTrabajador.reset();
+          estadoAltaTrabajador.textContent = 'Trabajador guardado.';
+          await cargarTrabajadores();
+        } catch {
+          estadoAltaTrabajador.textContent = 'No se pudo completar la petición.';
+        } finally {
+          botonTrabajador.disabled = false;
+        }
+      });
+      cargarTrabajadores();
+  
+    </script> 
+  </body>
 </html>
