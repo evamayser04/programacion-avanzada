@@ -9,15 +9,29 @@
   <a href="/">Volver al inventario</a>
 
   <h2>Instalación y puesta en marcha</h2>
-  <ol>
-    <li>Clona el repositorio y abre una terminal en la carpeta UT3-Proyecto_1.</li>
-    <li>Instala las dependencias con <code>npm ci</code>.</li>
-    <li>Ejecuta <code>npm start</code> y abre http://localhost:3000.</li>
-  </ol>
+<ol>
+  <li>Clona el repositorio y abre una terminal en la carpeta UT3-Proyecto_1.</li>
+  <li>Instala las dependencias con <code>npm ci</code>.</li>
+  <li>Conéctate a MySQL Server desde MySQL Workbench, abre
+    <code>sql/schema.sql</code> y ejecuta el script para crear la base de datos.</li>
+  <li>Crea un archivo <code>.env</code> junto a <code>server.js</code> con
+    <code>DB_HOST</code>, <code>DB_USER</code> y <code>DB_PASSWORD</code>.
+    Usa los datos de tu propia conexión a MySQL.</li>
+  <li>Ejecuta <code>node --env-file=.env server.js</code> y abre
+    <a href="http://localhost:3000">StockClaro</a>.</li>
+</ol>
 
-  <h2>Sprint 1. Arranque</h2>
-  <p>El servidor Express sirve la portada y la página de documentación.</p>
-  <p>Para comprobarlo, abre la portada, pulsa «Documentación del proyecto»
-    y vuelve al inventario desde el enlace de esta página.</p>
+<h2>Sprint 1. Arranque</h2>
+<p>Configuré el servidor con Node.js y Express y creé la portada de
+  StockClaro y la página de documentación en HTML.</p>
+<p>Para comprobarlo, abre la portada, pulsa «Documentación del proyecto»
+  y vuelve al inventario desde el enlace de esta página.</p>
+  
+<h2>Sprint 2. Productos y trabajadores</h2>
+<p>Desde la portada se pueden registrar y consultar productos y trabajadores.
+  Express guarda los datos en MySQL y cada producto empieza con stock 0.</p>
+<p>Para comprobarlo, registra un producto y un trabajador de prueba desde
+  la portada. Comprueba que aparecen en los listados y consulta las tablas
+  <code>productos</code> y <code>trabajadores</code> en MySQL Workbench.</p>
 </body>
 </html>
