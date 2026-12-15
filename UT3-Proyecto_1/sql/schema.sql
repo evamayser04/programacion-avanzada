@@ -13,3 +13,12 @@ CREATE TABLE IF NOT EXISTS trabajadores (
   id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   nombre VARCHAR(100) NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS usuarios (
+  id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  nombre_usuario VARCHAR(100) NOT NULL UNIQUE,
+  password_hash VARCHAR(255) NOT NULL,
+  rol ENUM('admin', 'trabajador') NOT NULL,
+  trabajador_id INT UNSIGNED UNIQUE,
+  FOREIGN KEY (trabajador_id) REFERENCES trabajadores(id)
+);
