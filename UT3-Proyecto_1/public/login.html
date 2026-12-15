@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar sesión | StockClaro</title>
+  </head>
+  <body>
+    <main>
+      <h1>StockClaro</h1>
+      <h2>Iniciar sesión</h2>
+
+      <form method="post" action="/login">
+        <p>
+          <label for="usuario">Usuario</label>
+          <input id="usuario" name="usuario" autocomplete="username" required>
+        </p>
+
+        <p>
+          <label for="contrasena">Contraseña</label>
+          <input id="contrasena" name="contrasena" type="password"
+                 autocomplete="current-password" required>
+        </p>
+
+        <button type="submit">Entrar</button>
+      </form>
+    </main>
+  </body>
+</html>
